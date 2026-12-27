@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.1.0] - 2026-12-27
+
+### Changes
+- **Pinch menu gesture (Quest engine)**: Look at your palm, pinch with your other fingers open, hold for about a third of a second and release to open or close the menu. Keep holding and turn your hand to recenter.
+- **Closed hands are ignored**: Making a fist no longer opens the menu or recenters the view.
+- To restore the previous behaviour, set `persist.pxr.quest_hand.strict_menu` to `0`.
+
+### Notes
+- Fork of [WolalaQAQ/PicoHandEnhance](https://github.com/WolalaQAQ/PicoHandEnhance). The gesture change was tested on PICO 4 (`A8110`, PICO OS 5.13.7).
+- The companion APK is signed with a different key than the original's: uninstall the original app first.
+
 ## [1.0.1] - 2026-12-05
 
 ### Changes
