@@ -34,6 +34,7 @@ jobs:
           mkdir -p build/host
           "$CXX" -std=c++17 -O2 -Wall -Wextra -Werror \
             -Inative/openxr_multimodal \
+            native/openxr_multimodal/xrshell_hand_mesh.cpp \
             native/openxr_multimodal/mm_layer.cpp \
             native/openxr_multimodal/mm_layer_test.cpp \
             -o build/host/mm_layer_test \
