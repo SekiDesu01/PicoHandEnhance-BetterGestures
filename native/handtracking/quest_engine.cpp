@@ -1718,6 +1718,8 @@ void QuestEngine::build_hand_state(int hand_idx,
                                              HandStatusBits::kFistGesture));
         }
         st.Status = static_cast<int16_t>(gated);
+    } else {
+        gs.menu_gate = {};  // no stale signal when switched back on
     }
 
     // Poke / Grip / GripSurface poses.

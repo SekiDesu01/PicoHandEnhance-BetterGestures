@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0] - 2026-12-27
+
+### Changes
+- **Gesture switch in the companion app**: turn **Quest-style Menu Gesture** on for the palm-facing pinch, or off for PICO's original gestures. It applies to the Quest engine and is on by default.
+
+### Upgrading
+- Install both the new APK and the new module ZIP: the switch needs the updated app, daemon and tracking library together.
+
 ## [1.1.0] - 2026-12-27
 
 ### Changes

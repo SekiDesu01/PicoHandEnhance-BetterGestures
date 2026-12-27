@@ -39,6 +39,10 @@
     <string name="mm_title">Multimodal Extension Layer</string>
     <string name="mm_toggle_title">Enable Multimodal Extension</string>
     <string name="mm_toggle_desc">Allows OpenXR apps supporting simultaneous tracking to use hands and controllers together (applies on next app launch).</string>
+    <string name="gesture_toggle_title">Quest-style Menu Gesture</string>
+    <string name="gesture_toggle_desc">On: palm-facing pinch opens the menu and closing your hand does nothing. Off: normal PICO gestures. Quest engine only.</string>
+    <string name="toast_gesture_quest">Quest-style menu gesture on</string>
+    <string name="toast_gesture_pico">Normal PICO gestures on</string>
     <string name="mm_suppress_title">Held-Controller Ghost Hand Suppression</string>
     <string name="mm_suppress_desc">Suppresses false hand detections next to a controller you are holding.</string>
     <string name="mm_cm_title">Suppression Radius</string>

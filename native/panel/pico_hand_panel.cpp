@@ -67,6 +67,7 @@ constexpr const char* kPropMmSuppress = "persist.pxr.multimodal.suppress_held";
 constexpr const char* kPropMmSuppressCm = "persist.pxr.multimodal.suppress_cm";
 constexpr const char* kPropHandExtEnable = "persist.pxr.hand_ext.enable";
 constexpr const char* kPropDominantHand = "persist.pxr.hand_ext.dominant_hand";
+constexpr const char* kPropStrictMenu = "persist.pxr.quest_hand.strict_menu";
 constexpr const char* kPropActiveInput = "pvr.active.input_device";
 constexpr size_t kMaxRequestBytes = 4096;
 constexpr time_t kStaleFileAgeSec = 30;
@@ -746,6 +747,7 @@ std::string build_status_payload(bool include_logs = true) {
     out += "prop_mm_suppress_cm=" + read_sysprop(kPropMmSuppressCm) + "\n";
     out += "prop_hand_ext_enable=" + read_sysprop(kPropHandExtEnable) + "\n";
     out += "prop_dominant_hand=" + read_sysprop(kPropDominantHand) + "\n";
+    out += "prop_strict_menu=" + read_sysprop(kPropStrictMenu) + "\n";
     out += "active_input_device=" + read_sysprop(kPropActiveInput) + "\n";
     struct stat ost {};
     const bool orig_exists = (stat(kOrigLibPath, &ost) == 0 && S_ISREG(ost.st_mode) && ost.st_size > 4096);
@@ -1022,6 +1024,13 @@ void handle_request(int mb_fd, uid_t uid, const Request& req) {
         } else {
             const char* val = (req.arg == "auto") ? "" : req.arg.c_str();
             rc = run_exec({"/system/bin/setprop", kPropDominantHand, val}, &err_msg);
+        }
+    } else if (req.action == "set_strict_menu") {
+        if (req.arg != "0" && req.arg != "1") {
+            rc = 2;
+            err_msg = "invalid strict_menu value\n";
+        } else {
+            rc = run_exec({"/system/bin/setprop", kPropStrictMenu, req.arg.c_str()}, &err_msg);
         }
     } else if (req.action == "restart_service") {
         include_logs = true;

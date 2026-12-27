@@ -35,7 +35,7 @@ With the Quest engine active, closing your hand no longer opens the menu or rece
 - **Menu:** look at your palm, pinch with your other fingers open, hold for about a third of a second, then release.
 - **Recenter:** keep holding the pinch and turn your hand.
 
-To restore the previous behaviour: `adb shell "su -c 'setprop persist.pxr.quest_hand.strict_menu 0'"`. Tested on a PICO 4 (`A8110`, PICO OS 5.13.7). Included from v1.1.0. The companion APK here is signed with a different key than the original project's, so uninstall the original app before installing it.
+To switch back to PICO's gestures, turn off **Quest-style Menu Gesture** in the companion app, or run: `adb shell "su -c 'setprop persist.pxr.quest_hand.strict_menu 0'"`. Tested on a PICO 4 (`A8110`, PICO OS 5.13.7). Included from v1.1.0. The companion APK here is signed with a different key than the original project's, so uninstall the original app before installing it.
 
 ## Requirements
 
@@ -78,25 +78,25 @@ Connect your headset over ADB (used once to read the HTA opcode table from `/ven
 
 ```bash
 # Option A: Stream only needed blocks from a user-supplied full OTA URL
-python prepare_assets.py --quest-url "<YOUR_QUEST2_52371960014500150_ZIP_URL>" --base-zip PicoHandEnhance-base-v1.1.0.zip
+python prepare_assets.py --quest-url "<YOUR_QUEST2_52371960014500150_ZIP_URL>" --base-zip PicoHandEnhance-base-v1.2.0.zip
 
 # Option B: Read lazily from a local full OTA ZIP
-python prepare_assets.py --quest-ota "/path/to/quest2_hollywood_52371960014500150.zip" --base-zip PicoHandEnhance-base-v1.1.0.zip
+python prepare_assets.py --quest-ota "/path/to/quest2_hollywood_52371960014500150.zip" --base-zip PicoHandEnhance-base-v1.2.0.zip
 
 # Option C: Pack from an extracted Quest 2 runtime directory
-python prepare_assets.py --quest-dir "/path/to/etc/handtracking/runtime" --base-zip PicoHandEnhance-base-v1.1.0.zip
+python prepare_assets.py --quest-dir "/path/to/etc/handtracking/runtime" --base-zip PicoHandEnhance-base-v1.2.0.zip
 ```
 
-This creates `PicoHandEnhance-v1.1.0-ready.zip` next to the base ZIP (override with `--out-zip`). If you already pulled `/vendor/lib64/libhta_hexagon_runtime.so` locally, add `--pico-hta-so "/path/to/libhta_hexagon_runtime.so"` to run completely offline.
+This creates `PicoHandEnhance-v1.2.0-ready.zip` next to the base ZIP (override with `--out-zip`). If you already pulled `/vendor/lib64/libhta_hexagon_runtime.so` locally, add `--pico-hta-so "/path/to/libhta_hexagon_runtime.so"` to run completely offline.
 
 ### 4. Flash the module and install the companion app
 
 1. Push the prepared ZIP to your headset and install the companion app:
    ```bash
-   adb push PicoHandEnhance-v1.1.0-ready.zip /sdcard/Download/
-   adb install -r PicoHandEnhance-v1.1.0.apk
+   adb push PicoHandEnhance-v1.2.0-ready.zip /sdcard/Download/
+   adb install -r PicoHandEnhance-v1.2.0.apk
    ```
-2. Open **Magisk** on your PICO headset, tap **Modules → Install from storage**, and select `/sdcard/Download/PicoHandEnhance-v1.1.0-ready.zip`. During installation, `customize.sh` automatically backs up your headset's genuine stock `/system/lib64/libHandTracking.so` to `libHandTracking_orig.so`.
+2. Open **Magisk** on your PICO headset, tap **Modules → Install from storage**, and select `/sdcard/Download/PicoHandEnhance-v1.2.0-ready.zip`. During installation, `customize.sh` automatically backs up your headset's genuine stock `/system/lib64/libHandTracking.so` to `libHandTracking_orig.so`.
 3. **Reboot the headset once** so Magisk mounts `libHandTracking.so` and 64/32-bit `libopenxr_forwardloader.so` cleanly.
 4. Make sure **Hand Tracking** is enabled in PICO OS Settings.
 
@@ -126,7 +126,7 @@ export PHE_KEY_PASS="<KEY_PASS>"
 python scripts/build.py --keystore /path/to/release.keystore --key-alias "<KEY_ALIAS>" --test-host
 
 # Verify repository boundaries and unit tests
-python scripts/check_repo.py --base-zip build/release/PicoHandEnhance-base-v1.1.0.zip
+python scripts/check_repo.py --base-zip build/release/PicoHandEnhance-base-v1.2.0.zip
 python -m unittest discover -s tests -p "test_*.py" -v
 ```
 

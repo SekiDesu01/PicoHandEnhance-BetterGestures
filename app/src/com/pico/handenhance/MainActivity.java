@@ -81,6 +81,8 @@ public class MainActivity extends Activity {
     private LinearLayout engineBanner;
     private TextView engineBannerText;
 
+    private ToggleRow pinchMenuRow;
+
     private SegmentedControl detControl;
     private TextView detDesc;
     private TextView detMeta;
@@ -187,6 +189,7 @@ public class MainActivity extends Activity {
         col.addView(buildEngineSwitcher(), matchWrap(14));
         col.addView(buildEngineBanner(), matchWrap(12));
         col.addView(buildDetCard(), matchWrap(14));
+        col.addView(buildGestureCard(), matchWrap(14));
 
         col.addView(sectionLabel(getString(R.string.section_mm_title), getString(R.string.section_mm_hint)), matchWrap(36));
         col.addView(buildMultimodalCard(), matchWrap(14));
@@ -303,6 +306,18 @@ public class MainActivity extends Activity {
         engineBanner.addView(engineBannerText, lp);
         engineBanner.setVisibility(View.GONE);
         return engineBanner;
+    }
+
+    private View buildGestureCard() {
+        LinearLayout card = card();
+        pinchMenuRow = new ToggleRow(this,
+                getString(R.string.gesture_toggle_title),
+                getString(R.string.gesture_toggle_desc),
+                on -> onMmToggle(MailboxClient.ACTION_SET_STRICT_MENU, on, pinchMenuRow,
+                        getString(R.string.toast_gesture_quest),
+                        getString(R.string.toast_gesture_pico)));
+        card.addView(pinchMenuRow, bleed(6));
+        return card;
     }
 
     private View buildDetCard() {
@@ -1296,6 +1311,8 @@ public class MainActivity extends Activity {
     }
 
     private void renderMultimodal(StatusSnapshot s) {
+        // Unset means on, matching the tracking library's default.
+        pinchMenuRow.setChecked(s.daemonReachable && !"0".equals(s.strictMenuVal), s.daemonReachable);
         if (!s.daemonReachable) {
             mmBadge.set(getString(s.connecting ? R.string.mm_badge_reading : R.string.mm_badge_unknown),
                     Ui.NEUTRAL, false);
@@ -1519,6 +1536,7 @@ public class MainActivity extends Activity {
         boolean enginesEnabled = enabled || keepEnginesInteractive;
         optQuest.setEnabled(enginesEnabled);
         optStock.setEnabled(enginesEnabled);
+        pinchMenuRow.setEnabled(enabled);
         detControl.setEnabled(enabled);
         mmEnableRow.setEnabled(enabled);
         mmSuppressRow.setEnabled(enabled);

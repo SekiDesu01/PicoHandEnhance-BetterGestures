@@ -39,6 +39,10 @@
     <string name="mm_title">多模态扩展层</string>
     <string name="mm_toggle_title">多模态扩展开关</string>
     <string name="mm_toggle_desc">让支持标准多模态的 OpenXR 应用同时追踪裸手与手柄（下次启动 OpenXR 应用生效）。</string>
+    <string name="gesture_toggle_title">Quest 风格菜单手势</string>
+    <string name="gesture_toggle_desc">开启：掌心朝向自己捏合打开菜单，握拳无反应。关闭：PICO 原版手势。仅对 Quest 引擎生效。</string>
+    <string name="toast_gesture_quest">已启用 Quest 风格菜单手势</string>
+    <string name="toast_gesture_pico">已恢复 PICO 原版手势</string>
     <string name="mm_suppress_title">握柄手防鬼手抑制</string>
     <string name="mm_suppress_desc">手握手柄时，抑制手柄附近误识别出的多余手部。</string>
     <string name="mm_cm_title">抑制触发距离</string>
