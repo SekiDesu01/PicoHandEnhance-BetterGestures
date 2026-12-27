@@ -28,6 +28,15 @@
 - **系统级 OpenXR 多模态扩展层**：通过 Magisk 挂载 64/32 位 `libopenxr_forwardloader.so`，向支持该扩展的 OpenXR 应用暴露标准 `XR_META_simultaneous_hands_and_controllers`，支持握柄手部防鬼手抑制距离调节；若底层运行时已原生支持该扩展则自动透明直通。
 - **免 Root 中英双语配套应用（`com.pico.handenhance`）**：零 Android 权限、零 `su`/子进程执行、零联网权限，随系统语言自动切换简体中文/英文。应用仅通过应用沙盒内的文件邮箱与模块自带的 `pico_hand_panel` 守护进程通信，后者强制校验包 UID、目录 inode 及编译期固化的 APK 签名证书 SHA-256。
 
+## 捏合菜单手势（本分支）
+
+使用 Quest 引擎时，握拳不再打开菜单或重置视角。改为：
+
+- **菜单：** 看向手掌，其余手指张开并捏合，保持约三分之一秒后松开。
+- **重置视角：** 保持捏合并转动手部。
+
+如需恢复原有行为：`adb shell "su -c 'setprop persist.pxr.quest_hand.strict_menu 0'"`。已在 PICO 4（`A8110`，PICO OS 5.13.7）上测试。下文链接的发布包来自原项目，不包含此改动，请从源码构建。
+
 ## 环境要求
 
 | 项目 | 要求 |

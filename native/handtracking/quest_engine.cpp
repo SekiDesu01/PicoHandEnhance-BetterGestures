@@ -730,6 +730,11 @@ void QuestEngine::eval_pico_gestures(PicoGestureState& gs,
         }
     }
 
+    auto curled = [&](float bend, float mcp) {
+        return (bend >= 45.0f * kDegToRad && mcp >= 45.0f * kDegToRad) ? 1 : 0;
+    };
+    gs.curled_fingers = curled(bd_mid, mcp_mid) + curled(bd_rng, mcp_rng) + curled(bd_pnk, mcp_pnk);
+
     gs.sys_gesture = sys;
     gs.fist_active = fist;
     gs.release_active = release;
@@ -1687,6 +1692,33 @@ void QuestEngine::build_hand_state(int hand_idx,
         }
     }
     st.Pinches = pinches_mask;
+
+    // Palm-facing menu gesture: only a deliberate open-hand pinch may click.
+    if (strict_menu_.load(std::memory_order_relaxed)) {
+        const bool any_pinch = pinching || pinches_mask != 0;
+        const auto gate = gs.menu_gate.update(gs.sys_gesture, any_pinch, gs.curled_fingers, dt);
+        st.ClickStrength = std::min(st.ClickStrength, gate.max_strength);
+        st.AimActionValueOpenxr = std::min(st.AimActionValueOpenxr, gate.max_strength);
+        for (int f = 0; f < 4; ++f) {
+            st.PinchActionValueOpenxr[f] = std::min(st.PinchActionValueOpenxr[f], gate.max_strength);
+            st.PinchStrength[1 + f] = std::min(st.PinchStrength[1 + f], gate.max_strength);
+        }
+        uint16_t gated = static_cast<uint16_t>(st.Status);
+        if (!gate.allow_click) {
+            gated &= static_cast<uint16_t>(~HandStatusBits::kInputStateValid);
+            st.ClickType = static_cast<int16_t>(HandClickType::null_click);
+            st.Pinches = 0;
+        }
+        if (gate.menu_pinch) {
+            gated |= HandStatusBits::kSystemGestureInProgress | HandStatusBits::kFistGesture;
+            gated &= static_cast<uint16_t>(~HandStatusBits::kReleaseGesture);
+        }
+        if (gate.closed_hand) {
+            gated &= static_cast<uint16_t>(~(HandStatusBits::kSystemGestureInProgress |
+                                             HandStatusBits::kFistGesture));
+        }
+        st.Status = static_cast<int16_t>(gated);
+    }
 
     // Poke / Grip / GripSurface poses.
     st.PokePoseOpenxr = st.BonePose[XR_HAND_JOINT_INDEX_TIP_EXT].pose;

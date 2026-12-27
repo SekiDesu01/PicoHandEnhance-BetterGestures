@@ -1764,6 +1764,7 @@ private:
                 next_rec_tag = (rec_str == "0") ? std::string() : rec_str;
             }
             if (quest_ready_.load(std::memory_order_acquire)) {
+                engine_.set_strict_menu(read_sysprop("persist.pxr.quest_hand.strict_menu") != "0");
                 engine_.set_debug_overrides(cm, no_rnn, req_dump);
             }
         }

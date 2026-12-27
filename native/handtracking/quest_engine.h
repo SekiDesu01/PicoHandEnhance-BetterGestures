@@ -14,6 +14,7 @@
 #include "pico_handtracking_abi.h"
 #include "qbin_loader.h"
 #include "quest_filters.h"
+#include "quest_menu_gate.h"
 #include "quest_mg30.h"
 
 #ifndef QUEST_HOST_CPU_ONLY
@@ -150,6 +151,7 @@ public:
     void request_reset(bool reset_scale = false);
     void set_high_frequency(bool enabled);
     void set_det_interval(int interval);
+    void set_strict_menu(bool enabled) { strict_menu_.store(enabled, std::memory_order_relaxed); }
     void set_debug_overrides(int crop_mode, bool disable_rnn, bool request_dump_crop);
 
     // Build a clean untracked left/right HandState pair (used to unlatch tracked hands/pinch on error).
@@ -282,6 +284,8 @@ public:
         bool  release_active = false;
         bool  ray_valid = false;
         float prev_hand_angle_rad = 0.0f;
+        int   curled_fingers = 0;  // of middle/ring/little
+        qmenu::MenuPinchGate menu_gate{};
     };
 
     static void eval_pico_gestures(PicoGestureState& gs,
@@ -407,6 +411,7 @@ private:
     std::atomic<bool> reset_scale_requested_{false};
     std::atomic<int>  crop_mode_{0};          // 0=26-joint reproj, 1=DET-only, 2=3D palm-sphere reproj
     std::atomic<bool> disable_rnn_{false};    // true=zero rnn_mem each frame (A/B test)
+    std::atomic<bool> strict_menu_{true};     // ignore closed-hand pinches on the palm-facing menu gesture
     std::atomic<bool> dump_crop_req_{false};  // one-shot dump of 4x96x96 crops to PGM
 
 #ifndef QUEST_HOST_CPU_ONLY

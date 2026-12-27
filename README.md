@@ -28,6 +28,15 @@ This repository and its GitHub Releases distribute **open-source code and open-s
 - **System-wide OpenXR multimodal layer**: Replaces 64-bit and 32-bit `libopenxr_forwardloader.so` via Magisk to expose `XR_META_simultaneous_hands_and_controllers` with configurable held-controller hand suppression distance. If an underlying runtime natively supports the extension, the layer passes calls straight through.
 - **Rootless bilingual companion app (`com.pico.handenhance`)**: Zero Android permissions, zero `su` execution, and zero network access, localized in English and Simplified Chinese. It communicates with the module-owned `pico_hand_panel` daemon strictly through an app-sandbox file mailbox authenticated by package UID, inode, and compile-time pinned APK certificate SHA-256.
 
+## Menu pinch gesture (this fork)
+
+With the Quest engine active, closing your hand no longer opens the menu or recenters the view. Instead:
+
+- **Menu:** look at your palm, pinch with your other fingers open, hold for about a third of a second, then release.
+- **Recenter:** keep holding the pinch and turn your hand.
+
+To restore the previous behaviour: `adb shell "su -c 'setprop persist.pxr.quest_hand.strict_menu 0'"`. Tested on a PICO 4 (`A8110`, PICO OS 5.13.7). The release downloads linked below come from the original project and do not include this change, so build from source.
+
 ## Requirements
 
 | Item | Requirement |
